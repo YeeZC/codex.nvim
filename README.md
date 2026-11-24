@@ -1,6 +1,6 @@
 # codex.nvim
 
-Run Codex, Antigravity (`agy`), or Cursor CLI in a Neovim split or a Snacks window, and compose prompts with files and editor selections.
+Run Codex, Antigravity (`agy`), Cursor CLI, or TRAE CLI 2.0 in a Neovim split or a Snacks window, and compose prompts with files and editor selections.
 
 [Project website](https://yeezc.github.io/codex.nvim/) · [Releases](https://github.com/YeeZC/codex.nvim/releases)
 
@@ -16,13 +16,13 @@ Use a Snacks float to compose a prompt over your editor. Toggle the window with 
 
 ## Install
 
-Install your selected CLI and make its command available on `PATH`: `codex`, `agy`, or Cursor’s `agent`. Complete the CLI’s login first. The plugin requires Neovim 0.11 or newer.
+Install your selected CLI and make its command available on `PATH`: `codex`, `agy`, Cursor’s `agent`, or `traecli`. Complete the CLI’s login first. The plugin requires Neovim 0.11 or newer.
 
 ## Choose an agent
 
 ```lua
 require("codex").setup({
-  agent = "cursor", -- "codex" (default), "agy", or "cursor"
+  agent = "cursor", -- "codex" (default), "agy", "cursor", or "trae"
   auto_add_current_file = true,
   terminal = { provider = "native" },
 })
@@ -37,8 +37,11 @@ Use `:AgentOpen`, `:Agent`, `:AgentFocus`, `:AgentClose`, `:AgentAdd`, `:AgentTr
 | `codex` | `codex` | `resume --last` | `--dangerously-bypass-approvals-and-sandbox` |
 | `agy` | `agy` | `--continue` | `--dangerously-skip-permissions` |
 | `cursor` | `agent` | `--continue` | `--force` |
+| `trae` | `traecli` | `resume --last` | `--dangerously-bypass-approvals-and-sandbox` |
 
 These permission flags follow each CLI’s own semantics; Cursor’s `--force` does not also disable its sandbox. The plugin manages one active session. Close it with `:AgentClose` before changing `agent`, resuming a conversation, or starting a YOLO session. Context is always inserted using bracketed paste and stays in the draft until you submit it. The Snacks Shift-Enter workaround is installed only for Codex; other CLIs receive their native key input.
+
+For [TRAE CLI 2.0](https://docs.trae.cn/cli_command-line-parameters), set `agent = "trae"`. `:AgentResume` restores the latest conversation and `:AgentYolo` enables its permission-bypass mode.
 
 ### lazy.nvim with a Snacks float
 
@@ -160,7 +163,7 @@ The path is inserted at the draft cursor and is sent when you submit the draft. 
 
 ```lua
 require("codex").setup({
-  agent = "codex", -- "codex", "agy", or "cursor"
+  agent = "codex", -- "codex", "agy", "cursor", or "trae"
   -- terminal_cmd = "codex", -- Optional executable override, with CLI arguments
   default_args = {},
   focus_after_send = true,

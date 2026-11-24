@@ -4,10 +4,12 @@ local agents = require("codex.agents")
 assert(agents.get().command == "codex")
 assert(agents.get("agy").command == "agy")
 assert(agents.get("cursor").command == "agent")
+assert(agents.get("trae").command == "traecli")
+assert(vim.deep_equal(agents.get("trae").resume_args, { "resume", "--last" }))
 assert(not pcall(agents.get, "unknown"))
 assert(not pcall(agents.get, {}))
 assert(not pcall(agents.get, false))
-for _, name in ipairs({ "codex", "agy", "cursor" }) do
+for _, name in ipairs({ "codex", "agy", "cursor", "trae" }) do
   local agent = agents.get(name)
   local base = { agent.command, "--model", "model with spaces; $literal" }
   local extra = { "--", "prompt; literal" }

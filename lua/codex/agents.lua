@@ -17,6 +17,14 @@ local agents = {
     yolo_aliases = { "--dangerously-skip-permissions" },
     resume_args = { "--continue" },
   },
+  trae = {
+    name = "trae",
+    label = "TRAE CLI",
+    command = "traecli",
+    yolo_args = { "--dangerously-bypass-approvals-and-sandbox" },
+    yolo_aliases = { "--dangerously-bypass-approvals-and-sandbox", "-y", "--yolo" },
+    resume_args = { "resume", "--last" },
+  },
   cursor = {
     name = "cursor",
     label = "Cursor",
@@ -31,7 +39,7 @@ function M.get(name)
   if name == nil then
     name = "codex"
   end
-  assert(type(name) == "string" and agents[name], 'agent must be "codex", "agy" or "cursor"')
+  assert(type(name) == "string" and agents[name], 'agent must be "codex", "agy", "cursor" or "trae"')
   return vim.deepcopy(agents[name])
 end
 

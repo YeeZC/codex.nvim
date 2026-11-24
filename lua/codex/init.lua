@@ -90,7 +90,7 @@ local function setup_keymaps(enabled, label)
 end
 
 ---Configure Codex and register the editor commands.
----@param opts? {agent?: "codex"|"agy"|"cursor", terminal?: CodexTerminalConfig, terminal_cmd?: string, default_args?: string[], env?: table<string, string>, focus_after_send?: boolean, auto_add_current_file?: boolean, default_keymaps?: boolean, log_level?: string}
+---@param opts? {agent?: "codex"|"agy"|"cursor"|"trae", terminal?: CodexTerminalConfig, terminal_cmd?: string, default_args?: string[], env?: table<string, string>, focus_after_send?: boolean, auto_add_current_file?: boolean, default_keymaps?: boolean, log_level?: string}
 function M.setup(opts)
   assert(vim.fn.has("nvim-0.11") == 1, "Codex.nvim requires Neovim 0.11 or newer")
   vim.validate("opts", opts, "table", true)

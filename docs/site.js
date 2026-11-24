@@ -6,7 +6,7 @@ const cliNote = document.querySelector("#cli-note code");
 const copy = document.querySelector("#copy");
 const status = document.querySelector("#copy-status");
 const template = config.textContent;
-const commands = { codex: "codex", agy: "agy", cursor: "agent" };
+const commands = { codex: "codex", agy: "agy", cursor: "agent", trae: "traecli" };
 
 agent.addEventListener("change", () => {
   const selected = Object.hasOwn(commands, agent.value) ? agent.value : "codex";
